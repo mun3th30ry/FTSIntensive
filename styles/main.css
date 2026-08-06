@@ -105,6 +105,8 @@
   .hero-grid {
     grid-template-columns: 1fr 1fr;
     min-height: 640px;
+    max-width: var(--container-80);
+    margin-inline: auto;
   }
 }
 
