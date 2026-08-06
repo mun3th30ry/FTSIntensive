@@ -7,6 +7,52 @@
    those are being decided case-by-case during layout.
    ============================================================ */
 
+/* ---------- Top banner ---------- */
+/* Slim strip above the hero crediting Charis Counseling Center. */
+
+.top-banner {
+  border-bottom: 1px solid var(--scheme-border);
+}
+
+.top-banner__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.top-banner__logo {
+  height: 32px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .top-banner__logo {
+    height: 40px;
+  }
+}
+
+.top-banner__text {
+  text-align: right;
+  font-weight: 300;
+  color: var(--color-dark);
+  font-size: 0.85rem; /* matches text-tiny */
+}
+
+@media (min-width: 480px) {
+  .top-banner__text {
+    font-size: 1rem; /* matches text-small */
+  }
+}
+
+@media (min-width: 768px) {
+  .top-banner__text {
+    font-size: 1.2rem; /* matches text-regular */
+  }
+}
+
 .container {
   max-width: var(--container-64);
   margin-inline: auto;
