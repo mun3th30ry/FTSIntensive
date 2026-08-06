@@ -1,0 +1,326 @@
+/* ============================================================
+   FTS INTENSIVE — DESIGN TOKENS
+   Single source: DESIGN.md. Every value below traces back to a
+   row in that file. Don't add a color/size/spacing/radius here
+   that isn't defined there — go add it to DESIGN.md first.
+   Mobile-first: base rules target the smallest phone (375px),
+   `min-width` media queries layer on larger-screen values.
+   ============================================================ */
+
+/* ---------- Fonts (self-hosted, DESIGN.md > Typography > Fonts) ---------- */
+
+@font-face {
+  font-family: "Spectral";
+  src: url("../Fonts/Spectral-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("../Fonts/Karla-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("../Fonts/Karla-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("../Fonts/Karla-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Colors — DESIGN.md > Colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-blue: #5a6b7d;
+  --color-dark-blue: #333d47;
+  --color-dark: #23282f;
+  --color-purple: #433943;
+  --color-sand: #efebe6;
+  --color-green: #98a594;
+  --color-rust: #9a6852;
+  --color-light-purple: #c7bdc7;
+  --color-light-blue: #dce0e5;
+  --color-light-rust: #dcc6bc;
+  --color-light-green: #d4dad3;
+  --color-dark-rust: #5e3f31;
+  --color-dark-green: #4e594a;
+  --color-charis-blue-darker: #242a32;
+  --color-neutral-dark: #52504f;
+  --color-neutral-darkest: #080504;
+
+  /* Page background/text scheme */
+  --scheme-background: #ffffff;
+  --scheme-text: #080504;
+  --scheme-border: #08050426; /* neutral-darkest @ 15% */
+  --scheme-foreground: #f2f2f2;
+
+  /* Opacity variants of black */
+  --neutral-darkest-5: #0805040d;
+  --neutral-darkest-15: #08050426;
+  --neutral-darkest-60: #08050499;
+
+  /* Fonts */
+  --font-heading: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radius — DESIGN.md > Radius */
+  --radius-small: 5px;
+  --radius-medium: 10px;
+  --radius-pill: 100px;
+  --radius-circle: 50%;
+
+  /* Container / max-width scale — DESIGN.md > Container */
+  --container-20: 20rem;
+  --container-25: 25rem;
+  --container-30: 30rem;
+  --container-35: 35rem;
+  --container-48: 48rem;
+  --container-64: 64rem;
+  --container-80: 80rem;
+
+  /* Spacing — DESIGN.md > Spacing (mobile values; overridden at 768px below) */
+  --page-padding: 2%;
+  --section-padding-medium: 2rem;   /* 32px */
+  --section-padding-large: 3rem;    /* 48px */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 5%;
+    --section-padding-medium: 5rem;  /* 80px */
+    --section-padding-large: 7rem;   /* 112px */
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--scheme-background);
+  color: var(--scheme-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 992px) {
+  body {
+    line-height: 1.6;
+  }
+}
+
+/* ---------- Headings — DESIGN.md > Typography > Headings ---------- */
+/* Weight 600 at every level. Colors and sizes per level, mobile-first. */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.text-h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin: 0;
+}
+
+h1 {
+  color: var(--color-purple);
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--color-dark-blue);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+h3 {
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+h4,
+.text-h4 {
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+h5 {
+  color: var(--color-dark-blue);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+h6 {
+  color: var(--color-dark);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 480px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 2rem; }
+  /* h4, h5, h6 unchanged at this breakpoint */
+}
+
+@media (min-width: 768px) {
+  h1 { font-size: 3.25rem; }
+  h2 { font-size: 2.75rem; }
+  h3 { font-size: 2.25rem; }
+  h4, .text-h4 { font-size: 1.75rem; }
+  h5 { font-size: 1.5rem; }
+  h6 { font-size: 1.25rem; }
+}
+
+@media (min-width: 992px) {
+  /* h1–h3 hold at their tablet size rather than shrinking back down */
+  h4, .text-h4 { font-size: 1.8rem; line-height: 1.3; }
+}
+
+/* ---------- Body text — DESIGN.md > Typography > Body text ---------- */
+
+p {
+  margin: 0;
+  font-weight: 300;
+}
+
+.text-lead {
+  font-size: 1.7rem;
+  line-height: 2.3rem;
+}
+
+.text-small-paragraph {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.text-tiny {
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.text-small {
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.text-regular {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--color-dark);
+}
+
+.text-medium {
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+
+.text-large {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+@media (min-width: 768px) {
+  .text-medium { font-size: 1.4rem; }
+  .text-large { font-size: 1.6rem; }
+}
+
+/* Weight modifiers, usable on any body text element */
+.fw-300 { font-weight: 300; }
+.fw-400 { font-weight: 400; }
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+
+/* ---------- Links — DESIGN.md > Typography > Links ---------- */
+
+a {
+  font-family: var(--font-body);
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.link {
+  font-family: var(--font-body);
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons — DESIGN.md > Typography > Buttons ---------- */
+/* This is the primary CTA component referenced by every [CTA]/[LINK]
+   pair in CONTENT.md. */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  background: var(--color-blue);
+  color: var(--color-white);
+  border-radius: var(--radius-small);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--small {
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-black);
+  border: 2px solid var(--color-blue);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
