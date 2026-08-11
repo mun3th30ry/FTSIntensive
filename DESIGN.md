@@ -56,6 +56,7 @@ Named colors, straight from Charis's design system. Names are theirs; I haven't 
 | `charis-blue-darker` | `#242a32` | dark accent |
 | `neutral-dark` | `#52504f` | secondary text |
 | `neutral-darkest` | `#080504` | primary text (alt system) |
+| `navy` | `#465462` | **new in v2 Figma mockup** (`design/Figma Exports/FTS Intensive Wirefreame Landing Page - Desktop.png`) — hero section background, inverted section background, solid button fill on light backgrounds. Sampled directly from the export; distinct from `dark-blue` (#333d47), not a substitute for it. |
 
 **Page background/text scheme** (a separate small set used for whole-section theming):
 
@@ -73,6 +74,7 @@ Named colors, straight from Charis's design system. Names are theirs; I haven't 
 | `neutral-darkest @ 5%` | `#0805040d` |
 | `neutral-darkest @ 15%` | `#08050426` |
 | `neutral-darkest @ 60%` | `#08050499` |
+| `rust @ 25%` | `#9a685240` — sampled from the boxed-card border in the v2 mockup (rust at reduced opacity over `sand`, rather than the neutral `scheme-border` used elsewhere) |
 | `transparent` | `#fff0` (fully transparent white) |
 
 **Before using any color pairing** (text on a background), check it against WCAG AA contrast —
@@ -148,14 +150,16 @@ One button style, Karla font:
 |---|---|
 | Font size | 1.2rem (19.2px) |
 | Font weight | 500 |
-| Background | `blue` |
+| Background | `navy` (updated in v2 — was `blue`; see Colors and Buttons v2 below) |
 | Text color | `white` |
 | Border radius | 5px (see Radius section) |
 | Padding | 0.75rem 1.5rem (12px 24px) |
 
 **Small variant:** padding 0.5rem 1.25rem (8px 20px), font size 1rem (16px), same radius/colors.
 
-**Secondary variant** (outline style): 2px `blue` border, `black` text, transparent background.
+**Secondary variant** (outline style): 2px `blue` border, `black` text, transparent background. For
+dark backgrounds, see the **light-outline** modifier under Buttons v2 instead — it uses white,
+not blue/black, for contrast.
 
 ### Links
 
@@ -258,13 +262,69 @@ or 64rem for the main content column) — I'll confirm the exact one once we're 
     body-copy sections use. Apply case-by-case, when a specific boxed instance should visually
     stand apart from the column width of the sections above/below it — most boxed cards should
     stay at the narrow width to match the surrounding text measure.
-- inverted: dark blue background (#333d47), white text (#ffffff),
-            CTA button uses [light/inverse variant]
+- inverted: **navy background (#465462, updated in v2 — see Colors)**, white text (#ffffff),
+            CTA button uses the light/outline variant (see Buttons v2 below)
+  - The hero section also uses this navy/white theming, even though it isn't wrapped in
+    `.section--inverted` — it's a bespoke split layout, not a plain content section.
+
+## Buttons v2 (mockup addition)
+
+The original single primary button style is now differentiated by what it sits on:
+
+- **On a light background** (boxed card, sand): solid `navy` fill, white text — same shape/size
+  as the original primary button, just a new fill color.
+- **On a dark/navy background** (hero, inverted section): outline style, but with a **white**
+  border and white text rather than the existing secondary variant's blue border/black text. This
+  is a new light-outline modifier, not a replacement for the existing (light-background) secondary
+  variant.
+
+## Two-column body-copy layout (mockup addition)
+
+"You don't have to keep fighting the same battle alone" and "Wondering if you're in the right
+place?" no longer use a single centered narrow column. Heading sits in its own left column (~40%
+width), body paragraphs in a right column (~60% width), both top-aligned, with a generous gap
+between them. Collapses to a single stacked column (heading, then paragraphs) below the desktop
+breakpoint — no tablet/mobile version exists in the Figma export, so the stacking behavior is
+inferred to fit this project's existing mobile-first methodology, not extracted pixel-for-pixel.
+
+## Boxed card v2 — centered content
+
+The boxed variant's content (heading, paragraph, button) is now center-aligned rather than
+left-aligned. Border color changes from `scheme-border` to `rust @ 25%` (see Colors) — this is
+specific to the boxed card, not a global border-color change. The closing-CTA section is now
+itself a boxed card (previously plain/unboxed), with its reassurance line upgraded from the h4
+type style to a large serif heading (h2/h3 scale) inside the box.
+
+## "Why commit" trio — corrected sizing and width
+
+Two corrections after the first build (which used the page's default h3 scale and the standard
+`container` width — too large/narrow compared to the mockup):
+
+- The three sub-headings (e.g. "We cover a lot of ground in a condensed period of time") use the
+  **h5** size scale (1.25rem, 1.5rem at ≥768px) and `dark-blue` color, not the full h3 scale — kept
+  as real `<h3>` elements for correct heading hierarchy under the section's h2, just sized down.
+- The section's container is 20% wider than the standard `container` (64rem → 76.8rem) — a
+  one-off for this section specifically (`container--trio`), not a new step in the general
+  container scale.
+
+## Checklist icon v2
+
+Replaces the circle-outline checkmark with a filled `light-rust` circle badge containing a
+heart-shaped cutout in the section's own background color (navy, since this only appears in the
+inverted "Recovery isn't just about stopping a behavior" section).
+
+## Section image v2 — full-bleed, square corners
+
+The group-room photo in "What the three days will feel like" drops the contained/rounded-corner
+treatment (`radius-medium`) in favor of sharp corners at the same width as the surrounding text
+column (page-padding gutters, no extra narrowing).
 
 ## Supporting / reassurance text
 
 A short line styled like a heading but not structurally one — e.g. a reassurance sentence above
 a closing CTA where the section has no visible h2/h3 of its own. Real headings still can't skip a
-level (CLAUDE.md), so this reuses the **h4** type style (color `dark`, sizes per the heading
-table) on a `<p>`, not an `<h4>` element. Leave 3em of space between this line and the button
+level (CLAUDE.md), so this reuses a heading type style (color `dark`, sizes per the heading
+table) on a `<p>`, not a literal heading element. **Updated in v2:** now sized at the h3 scale
+(previously h4), since the closing CTA's reassurance line reads as a large statement inside its
+boxed card, not a small aside. Leave 3em of space between this line and the button
 that follows it.

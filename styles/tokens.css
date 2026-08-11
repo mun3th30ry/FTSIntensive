@@ -63,6 +63,7 @@
   --color-charis-blue-darker: #242a32;
   --color-neutral-dark: #52504f;
   --color-neutral-darkest: #080504;
+  --color-navy: #465462; /* v2 mockup: hero/inverted section bg, solid button fill on light bg */
 
   /* Page background/text scheme */
   --scheme-background: #ffffff;
@@ -74,6 +75,7 @@
   --neutral-darkest-5: #0805040d;
   --neutral-darkest-15: #08050426;
   --neutral-darkest-60: #08050499;
+  --rust-25: #9a685240; /* v2 mockup: boxed-card border */
 
   /* Fonts */
   --font-heading: "Spectral", Georgia, "Times New Roman", serif;
@@ -141,6 +143,7 @@ h3,
 h4,
 h5,
 h6,
+.text-h3,
 .text-h4 {
   font-family: var(--font-heading);
   font-weight: 600;
@@ -159,7 +162,8 @@ h2 {
   line-height: 1.2;
 }
 
-h3 {
+h3,
+.text-h3 {
   color: var(--color-dark);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -187,14 +191,14 @@ h6 {
 @media (min-width: 480px) {
   h1 { font-size: 2.5rem; }
   h2 { font-size: 2rem; }
-  h3 { font-size: 2rem; }
+  h3, .text-h3 { font-size: 2rem; }
   /* h4, h5, h6 unchanged at this breakpoint */
 }
 
 @media (min-width: 768px) {
   h1 { font-size: 3.25rem; }
   h2 { font-size: 2.75rem; }
-  h3 { font-size: 2.25rem; }
+  h3, .text-h3 { font-size: 2.25rem; }
   h4, .text-h4 { font-size: 1.75rem; }
   h5 { font-size: 1.5rem; }
   h6 { font-size: 1.25rem; }
@@ -292,7 +296,7 @@ button:focus-visible,
   font-family: var(--font-body);
   font-size: 1.2rem;
   font-weight: 500;
-  background: var(--color-blue);
+  background: var(--color-navy); /* v2: was color-blue */
   color: var(--color-white);
   border-radius: var(--radius-small);
   padding: 0.75rem 1.5rem;
@@ -310,6 +314,15 @@ button:focus-visible,
   background: transparent;
   color: var(--color-black);
   border: 2px solid var(--color-blue);
+}
+
+/* v2: outline button for dark/navy backgrounds (hero, inverted section) —
+   distinct from .btn--secondary, which is blue-border/black-text for light
+   backgrounds. */
+.btn--outline-light {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
 }
 
 /* ---------- Motion ---------- */
