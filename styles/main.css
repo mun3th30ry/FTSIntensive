@@ -63,6 +63,12 @@
   max-width: var(--container-48);
 }
 
+/* Widened 20% over the standard .container (64rem -> 76.8rem), specific
+   to the "Why commit to three Saturdays?" trio — not a general token. */
+.container--trio {
+  max-width: 76.8rem;
+}
+
 .section {
   padding-block: var(--section-padding-medium);
 }
@@ -142,8 +148,17 @@
   display: block;
 }
 
-.hero__eyebrow {
-  margin: 0;
+.hero {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.hero h1 {
+  color: var(--color-white);
+}
+
+.hero .text-regular {
+  color: var(--color-white);
 }
 
 .hero__facilitator {
@@ -175,7 +190,7 @@
 .media-frame img {
   width: 100%;
   height: auto;
-  border-radius: var(--radius-medium);
+  border-radius: 0; /* v2: sharp corners, was radius-medium */
   display: block;
 }
 
@@ -186,8 +201,10 @@
 
 /* ---------- Outcomes checklist ---------- */
 /* CONTENT.md calls for an icon/check list rather than plain bullets.
-   DESIGN.md doesn't define a dedicated icon component, so this reuses
-   the existing `green` accent color rather than introducing a new one. */
+   v2: heart-in-a-badge icon (light-rust circle, heart cutout in the
+   section's own background color — see DESIGN.md > Checklist icon v2).
+   Only appears inside the navy inverted section, so the heart is a
+   fixed navy fill rather than a variable/inherited color. */
 
 .checklist {
   list-style: none;
@@ -200,16 +217,25 @@
 
 .checklist li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.75rem;
 }
 
-.checklist svg {
+.checklist__icon {
   flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 0.2rem;
-  color: var(--color-green);
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-circle);
+  background: var(--color-light-rust);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checklist__icon svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--color-navy);
 }
 
 .checklist p {
@@ -217,14 +243,12 @@
 }
 
 /* ---------- Closing CTA ---------- */
+/* v2: whole section is now a boxed card (see .card--boxed below), which
+   already centers its own content — no section-level override needed. */
 
-.section--closing {
-  text-align: center;
-}
-
-/* Reassurance line above the closing CTA: styled as h4 (see tokens.css
-   .text-h4) but kept as a <p> so it doesn't skip a heading level in a
-   section with no visible h2/h3. */
+/* Reassurance line above the closing CTA: styled as a heading (see
+   tokens.css .text-h3) but kept as a <p> so it doesn't skip a heading
+   level in a section with no visible h2/h3. v2: upgraded h4 -> h3 scale. */
 .reassurance-line {
   margin-bottom: 3em;
 }
@@ -233,9 +257,10 @@
 
 .card--boxed {
   background: var(--color-sand);
-  border: 1px solid var(--scheme-border);
+  border: 1px solid var(--rust-25); /* v2: was scheme-border */
   border-radius: var(--radius-medium);
   padding: var(--section-padding-medium);
+  text-align: center; /* v2: was left-aligned */
 }
 
 .card--boxed > * + * {
@@ -254,12 +279,12 @@
 /* Gap between flowing body copy and a boxed card that follows it,
    matching the hero-to-first-section rhythm (section-padding-large)
    rather than the smaller default paragraph gap. */
-.container--narrow + .card--boxed {
+.split-columns + .card--boxed {
   margin-top: var(--section-padding-large);
 }
 
 .section--inverted {
-  background: var(--color-dark-blue);
+  background: var(--color-navy); /* v2: was dark-blue */
   color: var(--color-white);
 }
 
@@ -272,6 +297,68 @@
   color: var(--color-white);
 }
 
-.section--inverted .checklist svg {
-  color: var(--color-light-green);
+/* ---------- Two-column body copy (v2) ---------- */
+/* Heading in its own left column, paragraphs in a right column.
+   Stacks on mobile — no mobile mockup exists, so this follows the
+   project's existing mobile-first methodology rather than a pixel
+   reference. */
+
+.split-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .split-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 4rem;
+  }
+}
+
+.split-columns__heading {
+  margin: 0;
+}
+
+/* ---------- Three-column trio (v2) ---------- */
+/* "Why commit to three Saturdays?" sub-points. */
+
+.trio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .trio {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* Sub-heading size: mockup uses something notably smaller than the
+   page's full h3 scale (36px desktop) for these — matches the h5 scale
+   instead, kept as a real <h3> for correct heading hierarchy under the
+   section's h2. */
+.trio h3 {
+  font-size: 1.25rem;
+  color: var(--color-dark-blue);
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .trio h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.trio p {
+  margin: 0;
+}
+
+/* ---------- Utilities ---------- */
+
+.u-center {
+  text-align: center;
 }
