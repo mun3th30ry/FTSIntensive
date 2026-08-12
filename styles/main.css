@@ -63,9 +63,13 @@
   max-width: var(--container-48);
 }
 
-/* Widened 20% over the standard .container (64rem -> 76.8rem), specific
-   to the "Why commit to three Saturdays?" trio — not a general token. */
-.container--trio {
+/* Widened 20% over the standard .container (64rem -> 76.8rem). A one-off
+   multiplier applied case-by-case to specific sections (currently: the
+   two two-column split sections and the "why commit" trio) — not a new
+   step in the general container scale. Column/grid structure inside
+   these sections is unaffected; it just gets 20% more room to expand
+   into evenly. */
+.container--wide-20 {
   max-width: 76.8rem;
 }
 

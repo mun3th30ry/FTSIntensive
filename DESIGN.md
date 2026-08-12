@@ -295,17 +295,23 @@ specific to the boxed card, not a global border-color change. The closing-CTA se
 itself a boxed card (previously plain/unboxed), with its reassurance line upgraded from the h4
 type style to a large serif heading (h2/h3 scale) inside the box.
 
-## "Why commit" trio — corrected sizing and width
+## Wide-20 container modifier
 
-Two corrections after the first build (which used the page's default h3 scale and the standard
-`container` width — too large/narrow compared to the mockup):
+`container--wide-20`: 20% wider than the standard `container` (64rem → 76.8rem). A one-off
+multiplier, not a new step in the general container scale — apply case-by-case, not by default.
+Currently used on three sections: both two-column split sections ("You don't have to keep
+fighting..." and "Wondering if you're in the right place?") and the "why commit" trio. In the
+two split-column sections, widening the container gives both columns 20% more room to expand
+into evenly — the column ratio/structure itself doesn't change. In the trio, it widens all three
+columns evenly the same way.
 
-- The three sub-headings (e.g. "We cover a lot of ground in a condensed period of time") use the
-  **h5** size scale (1.25rem, 1.5rem at ≥768px) and `dark-blue` color, not the full h3 scale — kept
-  as real `<h3>` elements for correct heading hierarchy under the section's h2, just sized down.
-- The section's container is 20% wider than the standard `container` (64rem → 76.8rem) — a
-  one-off for this section specifically (`container--trio`), not a new step in the general
-  container scale.
+## "Why commit" trio — corrected sub-heading sizing
+
+After the first build (which used the page's default h3 scale — too large compared to the
+mockup): the three sub-headings (e.g. "We cover a lot of ground in a condensed period of time")
+use the **h5** size scale (1.25rem, 1.5rem at ≥768px) and `dark-blue` color, not the full h3
+scale — kept as real `<h3>` elements for correct heading hierarchy under the section's h2, just
+sized down.
 
 ## Checklist icon v2
 
